@@ -26,7 +26,7 @@ public:
         }
         ans.reserve(groups.size());// better memory only reserving wht req
         for(pair<string,vector<string>> entry : groups ){
-            ans.push_back(entry.second);
+            ans.push_back(move(entry.second));
         }
         return ans;
     }
