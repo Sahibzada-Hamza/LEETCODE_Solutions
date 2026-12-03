@@ -15,22 +15,19 @@ public:
         return true;
     }
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        unordered_map<string,vector<string>> groups;
         vector<vector<string>> ans;
-        vector<bool> used(strs.size(),0);
-        for(int i=0;i<strs.size();i++){
-            vector<string> curr;
-            if(!used[i]){
-            curr.push_back(strs[i]);}
-            for(int j=i+1;j<strs.size();j++){
-                if(!used[j] && areAnagrams(strs[i],strs[j])){
-                    curr.push_back(strs[j]);
-                    used[j]=1;
-                }
-            }
-            if(!curr.empty())
-            ans.push_back(curr);
+        const int size=strs.size();
+        //creating anagram froups by sorting chars in em...:)
+        for (int i=0;i<size;i++){
+            string curr=strs[i];
+            sort(curr.begin(),curr.end());
+            groups[curr].push_back(strs[i]);
+        }
+        ans.reserve(groups.size());// better memory only reserving wht req
+        for(pair<string,vector<string>> entry : groups ){
+            ans.push_back(entry.second);
         }
         return ans;
-        
     }
 };
