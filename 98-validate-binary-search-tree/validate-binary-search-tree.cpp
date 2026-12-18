@@ -26,12 +26,6 @@ public:
         
     }
 };
-//if(root==NULL) return 1;
-        // int data=root->val;
-        // int right_val=data+1;
-        // int left_val=data-1;
-        // if(root->right!=NULL)
-        // right_val=root->right->val;
-        // if(root->left!=NULL)
-        // left_val=root->left->val;
-        // return (data<right_val)&&(data>left_val)&&isValidBST(root->left)&&isValidBST(root->right);
+// or for better i also built an vec.
+//then traversed the tree preorder L-N-R
+// and checked if in increasing order
