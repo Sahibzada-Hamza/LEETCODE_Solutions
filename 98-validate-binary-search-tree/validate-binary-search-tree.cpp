@@ -11,20 +11,17 @@
  */
 class Solution {
 public:
-    vector<int> vals;
-    void helper(TreeNode*root){
-        if (root==NULL) return;
-        helper(root->left);
-        vals.push_back(root->val);
-        helper(root->right);
+    
+    bool helper(TreeNode*root,long long min,long long max){
+        if(root==NULL)return true;
+        if(root->val<=min || root->val>=max) return false;
+        return helper(root->left,min,root->val)&&helper(root->right,root->val,max);
+        
+
+        
     }
     bool isValidBST(TreeNode* root) {
-        helper(root);
-        for(int i=0;i<vals.size()-1;i++){
-            if(vals[i]>=vals[i+1])return false;
-            
-        }
-        return true;
+       return helper(root,LLONG_MIN,LLONG_MAX);
 
         
     }
