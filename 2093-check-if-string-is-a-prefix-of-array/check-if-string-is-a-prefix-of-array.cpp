@@ -16,14 +16,16 @@ public:
             //checking on string
             for(int j=0;j<words[i].size() && j< s.size() && string_index<s.size();j++ ){
                 count[s[string_index++]-'a']++;
+                count[words[i][j]-'a']--;
+                if(count[words[i][j]-'a']<0) return false;
             }
-            for(int p=0;p<words[i].size() && p<s.size();p++){
-                count[words[i][p]-'a']--;
-            }
+            // for(int p=0;p<words[i].size() && p<s.size();p++){
+                
+            // }
             //now bool if wrong
-            for(int t=0;t<count.size();t++){
-                if(count[t]<0)return false;
-            }
+            // for(int t=0;t<count.size();t++){
+            //     if(count[t]<0)return false;
+            // }
             
             if(string_index==s.size())return true;
         }
