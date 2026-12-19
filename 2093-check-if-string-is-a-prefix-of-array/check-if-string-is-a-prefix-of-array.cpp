@@ -24,8 +24,8 @@ public:
             for(int t=0;t<count.size();t++){
                 if(count[t]<0)return false;
             }
-            if(string_index>s.size()) return false;
-            else if(string_index==s.size())return true;
+            
+            if(string_index==s.size())return true;
         }
         // 
         return true;
